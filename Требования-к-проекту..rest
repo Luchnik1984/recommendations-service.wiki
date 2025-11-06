@@ -25,7 +25,9 @@ MVP (minimum viable product, «минимально жизнеспособный
                   * USER_OF, ACTIVE_USER_OF, TRANSACTION_SUM_COMPARE, 
                     TRANSACTION_SUM_COMPARE_DEPOSIT_WITHDRAW
         (8) FR8: Кеширование запросов к основной БД с помощью Caffeine
+
         (9) FR9: Вторая БД (PostgreSQL) для хранения динамических правил
+
 
 
 -- Требования, не относящиеся к функционалу (Non-Functional Requirements):
