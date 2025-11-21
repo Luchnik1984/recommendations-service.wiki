@@ -46,36 +46,33 @@
 	-Создать кеширующую обертку (CachedUserDataRepository)
 	-Создать составные ключи (CompositeKey) для кеширования
 
-•	US11: Health-check и информация о сервисе (Цель: Обеспечить базовой информацией о сервисе для эксплуатации)
+•	US11: Информация о сервисе и сброс кеша (Цель: Обеспечить базовой информацией о сервисе для эксплуатации)
 	-Настроить spring-boot-maven-plugin для генерации build-info
 	-Реализовать ManagementController с: 
-	   * GET /management/health - статус сервиса
+	   * POST /management/clear-caches - сброс всех кешей
 	   * GET /management/info - информация о сборке
-	-Создать BuildInfoService для работы с BuildProperties
+        -Добавить сервис для управления кешем (CacheManagementService)
 	-Создать DTO для ответов:
-	   * HealthResponse - {status: "UP", timestamp: "..."}
 	   * ServiceInfoResponse - {name: "...", version: "..."}
 
-•	US12: API для сброса кеша (Цель: Предоставить возможность принудительной очистки кешей в runtime)
-	-Реализовать ManagementController с POST /management/clear-caches
-	-Добавить сервис для управления кешем (CacheManagementService)
-	 clearAllCaches() - очистка всех кешей
-	-Написать интеграционные тесты для эндпоинтов управления
+•	US12: Конфигурация через переменные окружения
+	-Вынести настройки кеширования в .env файлы
+	-Настройки по умолчанию в application.properties через переменны
+	-Конкретные значения для dev/prod в соответствующих .env файлах
 
 Спринт 4: Telegram Bot и расширенная функциональность
 
 •	US13: Система поиска пользователей по имени (Цель: Реализовать поиск пользователей банка по имени и фамилии)
-	-Создать UserSearchService для поиска по имени/фамилии
-	 searchUser(String username) - основной метод, ищет по имени/фамилии
+	-Создать UserSearchService для поиска по username
+	 searchUser(String username) - основной метод, ищет по username
 	 Возвращает UserSearchResult с тремя статусами
 	-Добавить методы в ProductRepository для поиска пользователей
-	 SQL запросы к таблице users с JOIN на transactions для проверки активности
 	-Создать DTO для результата поиска:
 	 UserSearchResult - {foundUsers: List<UserInfoDto>, searchStatus: SearchStatus}
 	-Создать enum для статусов поиска:
 	 SearchStatus - NOT_FOUND, SINGLE_USER_FOUND, MULTIPLE_USERS_FOUND
 	-Реализовать DTO для данных пользователя (UserInfoDto)
-	 UserInfoDto - {id, firstName, lastName, email}
+	 UserInfoDto - {id, username, firstName, lastName}
 	-Написать интеграционные тесты для поиска пользователей
 
 •	US14: Реализация Telegram бота (Цель: Создать работающего Telegram бота для выдачи рекомендаций)
@@ -88,7 +85,7 @@
 	-Добавить обработку ошибок "Пользователь не найден", “Найдено несколько пользователей”. Возвращать всегда "Пользователь не найден"
 
 •	US15: Интеграция бота с сервисом рекомендаций (Цель: Интегрировать бота с существующей системой рекомендаций)
-	-Создать фасад для работы с ботом (TelegramBotFacade), UserSearchService (поиск пользователей), RecommendationService (получение рекомендаций)           , TelegramMessageFormatter (форматирование ответов)
+	-Создать фасад для работы с ботом (TelegramBotFacade), UserSearchService (поиск пользователей), RecommendationService (получение рекомендаций)        , TelegramMessageFormatter (форматирование ответов)
 	
 Критерий: Ответ бота содержит точную фразу: "Здравствуйте {firstName} {lastName}". Продукты перечислены в удобно отформатированном списке
 	-Реализовать маппинг между UserInfo и рекомендациями
