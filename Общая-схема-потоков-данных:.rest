@@ -1,4 +1,3 @@
-Клиент → Controller → Service → Rule Engine → Rules → Repository → База данных
 
 1.1 Controller Layer (Веб-слой) 
     Что делает:
