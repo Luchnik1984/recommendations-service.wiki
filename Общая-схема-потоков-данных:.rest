@@ -1,4 +1,6 @@
 
+![упрощенная схема потоков данных02](https://github.com/user-attachments/assets/7541f95a-aaf2-4b18-a44d-532227008421)
+
 1.1 Controller Layer (Веб-слой) 
     Что делает:
 •	Принимает HTTP запросы от клиентов
